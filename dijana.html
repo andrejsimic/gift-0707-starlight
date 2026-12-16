@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A gift for Dijana</title>
+<meta name="claude:search" content="An interactive gift reveal: tap a wrapped present again and again, each tap shakes it harder and light leaks from under the lid until it bursts open. Then peek inside to find a concert ticket lying in the box, which lifts up to full view. Night-sky page with a ringed planet, a disco-ball moon, a comet and shooting stars around a pearl gift box with pink ribbon; the portrait ticket has a small space scene under a holographic foil band. Like a digital surprise gift or e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Old+Standard+TT:wght@400;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#140a2a;--ink:#f6f1ff;--dim:#c3b8e0;--pink:#ff7ab6;--deep:#c2347a;--pearl:#fbf8ff;--tink:#1d1233;--mute:#6f6488}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+body.peek{overflow:hidden}
+h1,h2,.big{font-family:Unbounded,system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="sky" aria-hidden="true"></svg>
+<style>
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.scene svg{position:absolute;display:block}
+.planet{left:max(-110px,-22vw);bottom:-80px;width:min(68vw,340px)}
+.disco{right:4%;top:5%;width:min(24vw,118px);animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateY(10px) rotate(8deg)}}
+.facet{animation:tw 1.4s ease-in-out infinite alternate}
+.comet{left:2%;top:4%;width:min(42vw,210px)}
+.mini{right:5%;top:42%;width:30px}
+.shoot{position:absolute;top:14%;left:-30%;width:140px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;animation:shoot 8s linear infinite}
+.shoot.s2{top:34%;animation-delay:4.2s}
+@keyframes shoot{0%{transform:translate(0,0) rotate(20deg);opacity:0}2%{opacity:1}12%{transform:translate(150vw,55vw) rotate(20deg);opacity:0}100%{transform:translate(150vw,55vw) rotate(20deg);opacity:0}}
+</style>
+<div class="scene" aria-hidden="true">
+  <svg class="comet" viewBox="0 0 220 120">
+    <defs>
+      <linearGradient id="tail" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#ff7ab6" stop-opacity="0"/>
+        <stop offset=".7" stop-color="#ffb3d4" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+    </defs>
+    <path d="M186 21 L6 108 L195 36 Z" fill="url(#tail)"/>
+    <circle cx="191" cy="28" r="16" fill="#ff7ab6" opacity=".3"/>
+    <circle cx="191" cy="28" r="6.5" fill="#fff"/>
+  </svg>
+  <svg class="disco" viewBox="0 0 120 120">
+    <defs>
+      <pattern id="facets" width="11" height="11" patternUnits="userSpaceOnUse">
+        <rect width="11" height="11" fill="#7d73a8"/>
+        <rect x="1" y="1" width="9" height="9" fill="#d6d0ee"/>
+      </pattern>
+      <radialGradient id="ball" cx=".35" cy=".3" r=".8">
+        <stop offset="0" stop-color="#fff" stop-opacity=".65"/>
+        <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#160a30" stop-opacity=".8"/>
+      </radialGradient>
+      <clipPath id="dc"><circle cx="60" cy="62" r="40"/></clipPath>
+    </defs>
+    <line x1="60" y1="0" x2="60" y2="22" stroke="#d6d0ee" stroke-width="1.5"/>
+    <circle cx="60" cy="62" r="52" fill="#ff7ab6" opacity=".12"/>
+    <g clip-path="url(#dc)">
+      <rect width="120" height="120" fill="url(#facets)"/>
+      <rect class="facet" x="34" y="34" width="9" height="9" fill="#fff"/>
+      <rect class="facet" x="45" y="45" width="9" height="9" fill="#ffd3e7" style="animation-delay:-.5s"/>
+      <rect class="facet" x="67" y="34" width="9" height="9" fill="#c9fff0" style="animation-delay:-.9s"/>
+      <rect class="facet" x="34" y="67" width="9" height="9" fill="#fff" style="animation-delay:-1.2s"/>
+      <rect class="facet" x="78" y="56" width="9" height="9" fill="#ffd3e7" style="animation-delay:-.3s"/>
+      <circle cx="60" cy="62" r="40" fill="url(#ball)"/>
+    </g>
+    <path d="M98 22 Q100 31 108 33 Q100 35 98 44 Q96 35 88 33 Q96 31 98 22 Z" fill="#fff"/>
+  </svg>
+  <svg class="mini" viewBox="0 0 30 30">
+    <defs><radialGradient id="mp" cx=".35" cy=".3"><stop offset="0" stop-color="#ffd3e7"/><stop offset="1" stop-color="#c2347a"/></radialGradient></defs>
+    <circle cx="15" cy="15" r="11" fill="url(#mp)"/>
+  </svg>
+  <svg class="planet" viewBox="0 0 240 240">
+    <defs>
+      <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#cdb8ff"/>
+        <stop offset=".55" stop-color="#7a52c9"/>
+        <stop offset="1" stop-color="#2a1660"/>
+      </linearGradient>
+      <linearGradient id="rg" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffb3d4" stop-opacity=".25"/>
+        <stop offset=".5" stop-color="#ffdcc8"/>
+        <stop offset="1" stop-color="#ff7ab6" stop-opacity=".35"/>
+      </linearGradient>
+      <clipPath id="pc"><circle cx="120" cy="120" r="72"/></clipPath>
+    </defs>
+    <g transform="translate(120 120) rotate(-18)"><path d="M-112 0 A112 26 0 0 1 112 0" fill="none" stroke="url(#rg)" stroke-width="9"/></g>
+    <circle cx="120" cy="120" r="72" fill="url(#pg)"/>
+    <g clip-path="url(#pc)"><g transform="translate(120 120) rotate(-18)" opacity=".35">
+      <ellipse cx="0" cy="-30" rx="90" ry="8" fill="#ece2ff"/>
+      <ellipse cx="0" cy="6" rx="90" ry="5" fill="#ff9cc8"/>
+      <ellipse cx="0" cy="36" rx="90" ry="11" fill="#1b0d42"/>
+    </g></g>
+    <g transform="translate(120 120) rotate(-18)"><path d="M-112 0 A112 26 0 0 0 112 0" fill="none" stroke="url(#rg)" stroke-width="9"/></g>
+  </svg>
+  <i class="shoot"></i><i class="shoot s2"></i>
+</div>
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#sky circle{fill:#fff}
+#sky .tw{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:.95}}
+main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:28px 16px 32px;text-align:center;overflow-x:clip}
+.kick{margin:0 0 6px;color:var(--dim);font-size:15px}
+h1{font-size:clamp(30px,8vw,46px);font-weight:700}
+</style>
+<main>
+<header>
+<p class="kick">Something is waiting in here</p>
+<h1>A gift for Dijana</h1>
+</header>
+
+<style>
+.stage{--w:min(56vw,230px);--lift:0;--tilt:0;--p:0;position:relative;width:min(100%,440px);height:calc(var(--w)*1.3 + 80px)}
+.stage::before{content:"";position:absolute;left:50%;bottom:4px;width:calc(var(--w)*1.7);height:52px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,122,182,calc(.3 + var(--p)*.45)),transparent);transition:background .3s}
+.box{position:absolute;left:0;right:0;bottom:24px;margin-inline:auto;width:calc(var(--w)*1.12);height:calc(var(--w)*1.3);background:none;border:0;padding:0;cursor:pointer;z-index:2;border-radius:12px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transform-origin:50% 22%;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.open .box{animation:none}
+.peek .box{transform:scale(2.8);opacity:0;transition:transform .7s ease-in,opacity .45s .2s}
+.shaker{position:absolute;inset:0;transform-origin:50% 100%}
+.body{position:absolute;left:calc(var(--w)*.06);bottom:0;width:var(--w);height:calc(var(--w)*.8);border-radius:6px 6px 12px 12px;background:linear-gradient(90deg,#cfc9e3,#f8f6fd 42%,#e2ddf0);box-shadow:inset 0 -10px 24px rgba(60,30,110,.18)}
+.body::before,.lid::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:18%;transform:translateX(-50%);background:linear-gradient(90deg,#e9529a,var(--pink) 45%,#ff9cc8)}
+.mouth{position:absolute;left:calc(var(--w)*.06);bottom:calc(var(--w)*.8 - 2px);width:var(--w);height:calc(var(--w)*.2);background:#efeaf8;clip-path:polygon(0 100%,100% 100%,91% 0,9% 0)}
+.mouth::after{content:"";position:absolute;inset:4px 9px 2px;clip-path:polygon(0 100%,100% 100%,91% 0,9% 0);background:radial-gradient(ellipse at 50% 70%,rgba(255,150,205,.55),transparent 60%),linear-gradient(#6a3a96,#21103f)}
+.leak{position:absolute;left:calc(var(--w)*.1);width:calc(var(--w)*.92);bottom:calc(var(--w)*.8 - 8px);height:calc(var(--lift)*1px + 12px);border-radius:50%;background:radial-gradient(closest-side,#ffe9f3,rgba(255,122,182,.75) 55%,rgba(255,122,182,0));opacity:var(--p);transition:height .25s,opacity .25s}
+.open .leak{opacity:0}
+.rays{position:absolute;left:calc(var(--w)*.12);width:calc(var(--w)*.88);bottom:calc(var(--w)*.9);height:calc(var(--w)*.95);background:linear-gradient(to top,rgba(255,160,210,.6),rgba(255,160,210,0));clip-path:polygon(14% 100%,86% 100%,100% 0,0 0);filter:blur(5px);opacity:0;transition:opacity .6s .3s;pointer-events:none}
+.open .rays{opacity:1;animation:glow 1.8s .9s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.55}}
+.lid{position:absolute;left:0;bottom:calc(var(--w)*.8 - 4px);width:100%;height:calc(var(--w)*.24);border-radius:8px;background:linear-gradient(90deg,#d8d2ea,#fdfcff 42%,#ebe7f5);box-shadow:0 8px 14px rgba(40,10,80,.28);transform-origin:15% 100%;transform:translateY(calc(var(--lift)*-1px)) rotate(calc(var(--tilt)*1deg));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.open .lid{transform:translate(-30%,-220%) rotate(-32deg);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s .45s}
+.bow{position:absolute;left:50%;bottom:92%;width:0;height:0}
+.bow i{position:absolute;bottom:-6px;width:calc(var(--w)*.3);height:calc(var(--w)*.2);border:calc(var(--w)*.045) solid var(--pink);border-radius:50%}
+.bow i:first-child{right:-2px;transform:rotate(22deg);transform-origin:100% 100%}
+.bow i:last-child{left:-2px;transform:rotate(-22deg);transform-origin:0 100%}
+.bow::after{content:"";position:absolute;left:calc(var(--w)*-.06);bottom:calc(var(--w)*-.06);width:calc(var(--w)*.12);height:calc(var(--w)*.12);border-radius:40%;background:#e9529a}
+.tag{position:absolute;right:-10px;bottom:18%;padding:5px 12px;border-radius:6px;background:var(--pearl);color:var(--deep);font-weight:700;font-size:14px;transform:rotate(-7deg);box-shadow:0 4px 10px rgba(30,10,60,.3);white-space:nowrap}
+
+.burst{position:absolute;left:50%;bottom:calc(24px + var(--w)*.8);width:0;height:0;z-index:4;pointer-events:none}
+.burst i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;background:var(--c);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:fly 1.2s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(var(--r));opacity:0}}
+
+.hint{margin:6px 0 0;min-height:1.55em;color:var(--dim);font-weight:600;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+</style>
+<div class="stage" id="stage">
+  <button class="box" id="box" aria-label="Open your gift">
+    <span class="shaker" id="shaker">
+      <span class="rays"></span>
+      <span class="mouth" id="mouth"></span>
+      <span class="leak"></span>
+      <span class="body"><span class="tag">For Dijana</span></span>
+      <span class="lid"><span class="bow"><i></i><i></i></span></span>
+    </span>
+  </button>
+  <div class="burst" id="burst" aria-hidden="true"></div>
+</div>
+<p class="hint" id="hint" aria-live="polite">Tap the box to open it</p>
+</main>
+
+<style>
+.inside{position:fixed;inset:0;z-index:10;display:flex;padding:28px 16px;overflow-y:auto;background:#2a1647;opacity:0;visibility:hidden;transform:scale(.12);transition:transform .75s cubic-bezier(.3,.7,.2,1),opacity .4s,visibility 0s .75s}
+.peek .inside{opacity:1;visibility:visible;transform:none;transition:transform .75s cubic-bezier(.3,.7,.2,1),opacity .4s}
+.walls{position:fixed;inset:0;pointer-events:none}
+.walls i{position:absolute;inset:0}
+.wt{background:#2a1647;clip-path:polygon(0 0,100% 0,88% 15%,12% 15%)}
+.wr{background:#3a1f5e;clip-path:polygon(100% 0,100% 100%,88% 85%,88% 15%)}
+.wb{background:#4a2a70;clip-path:polygon(0 100%,100% 100%,88% 85%,12% 85%)}
+.wl{background:#22113d;clip-path:polygon(0 0,12% 15%,12% 85%,0 100%)}
+.walls .floor{inset:15% 12%;background:radial-gradient(ellipse at 50% 45%,#5b3388,#3b2162 75%);box-shadow:inset 0 0 50px rgba(10,0,30,.55)}
+.walls .t1{left:9%;top:11%;right:auto;bottom:auto;width:42%;height:22%;background:rgba(255,140,195,.26);clip-path:polygon(0 0,100% 12%,62% 58%,30% 100%,0 70%)}
+.walls .t2{right:7%;bottom:9%;left:auto;top:auto;width:46%;height:20%;background:rgba(255,140,195,.2);clip-path:polygon(100% 100%,0 86%,34% 40%,76% 0,100% 30%)}
+.inner{position:relative;margin:auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+
+.ticket{--n:radial-gradient(circle 13px at var(--x0) var(--y0),#0000 12.5px,#000 13px) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at var(--x1) var(--y0),#0000 12.5px,#000 13px) 100% 0/51% 100% no-repeat;width:min(80vw,320px);color:var(--tink);text-align:start;transform:rotate(-9deg) scale(.64);filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:transform 1s cubic-bezier(.2,.9,.25,1.05),filter 1s}
+.lifted .ticket{transform:none;filter:drop-shadow(0 28px 34px rgba(0,0,0,.55))}
+.main,.stub{background:var(--pearl);--x0:0;--x1:100%;-webkit-mask:var(--n);mask:var(--n)}
+.main{--y0:100%;position:relative;padding:0 22px 18px;text-align:center;border-radius:18px 18px 0 0;overflow:hidden}
+.main::after{content:"";position:absolute;left:18px;right:18px;bottom:0;border-top:2px dashed #d6cceb}
+.foil{height:14px;margin:0 -22px;background:linear-gradient(100deg,#ffc2dc,#d8c8ff,#bff3ea,#fff2c4,#ffc2dc);background-size:300% 100%;animation:foil 6s linear infinite}
+@keyframes foil{to{background-position:300% 0}}
+.artist{margin:0;font-weight:700;font-size:15px;color:#6b4f9a}
+.tscene{display:block;width:calc(100% + 44px);height:auto;margin:0 -22px 14px}
+.ticket h2{font-size:clamp(24px,7.6vw,31px);font-weight:700}
+.tour{margin:6px 0 14px;font-weight:700;color:var(--deep)}
+dl{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:0;padding-top:12px;border-top:1px solid #e6def5;text-align:start}
+dt{font-size:13px;color:var(--mute)}
+dd{margin:0;font-weight:700;line-height:1.3}
+.stub{--y0:0;padding:16px 22px 20px;border-radius:0 0 18px 18px}
+.lbl{display:block;font-size:13px;color:var(--mute)}
+.stub strong{display:block;font-size:26px;color:var(--deep);margin-top:4px}
+
+.nest{position:relative}
+.pile{position:absolute;inset:0;background:none;border:0;padding:0;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pile:disabled{pointer-events:none}
+.paper{position:absolute;left:var(--x);top:var(--y);width:var(--pw);height:var(--ph);transform:translate(0,0) rotate(var(--r)) scale(1);filter:drop-shadow(0 5px 7px rgba(10,0,30,.5));transition:transform .55s cubic-bezier(.3,.6,.3,1),opacity .4s .12s}
+.paper.gone{transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(.55);opacity:0}
+.sheet{position:absolute;inset:0;padding:14px 16px;clip-path:var(--c);overflow:hidden;text-align:left;color:#2b2620;font-family:'Old Standard TT',Georgia,serif;background:linear-gradient(var(--a1),transparent 38%,rgba(60,40,20,.13) 39%,transparent 42%),linear-gradient(var(--a2),transparent 52%,rgba(255,255,255,.55) 53%,transparent 56%),linear-gradient(var(--a3),rgba(60,40,20,.16),transparent 35%,rgba(60,40,20,.08) 65%,rgba(60,40,20,.18)),#ebe5d5}
+.sheet em{display:block;font-style:normal;font-weight:700;font-size:14px;border-bottom:1.5px solid #2b2620;padding-bottom:2px;margin-bottom:6px}
+.sheet b{display:block;font-size:17px;line-height:1.12;margin-bottom:5px}
+.sheet span{display:block;font-size:13px;line-height:1.3;color:#3d362c}
+.foot{display:grid;justify-items:center;align-items:center}
+.foot>*{grid-area:1/1}
+.dig{margin:0;font-weight:600;animation:pulse 2.2s ease-in-out infinite}
+.lifted .dig{visibility:hidden}
+.after{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.lifted .after{opacity:1;visibility:visible;transition:opacity .5s .7s,visibility 0s .7s}
+.msg{margin:0;font-weight:600}
+.again{min-height:44px;padding:10px 22px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:rgba(20,10,42,.35);cursor:pointer}
+.again:hover{background:rgba(255,255,255,.1)}
+</style>
+<section class="inside" id="inside" aria-hidden="true" aria-label="Inside the box">
+  <div class="walls"><i class="wt"></i><i class="wr"></i><i class="wb"></i><i class="wl"></i><i class="floor"></i><i class="t1"></i><i class="t2"></i></div>
+  <div class="inner">
+    <div class="nest">
+    <article class="ticket" aria-label="Your ticket">
+      <div class="main">
+        <div class="foil"></div>
+        <svg class="tscene" viewBox="0 0 320 124" aria-hidden="true">
+          <defs>
+            <linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1a0d36"/>
+              <stop offset="1" stop-color="#3b1f68"/>
+            </linearGradient>
+            <linearGradient id="tpl" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd3e7"/>
+              <stop offset="1" stop-color="#b0408a"/>
+            </linearGradient>
+            <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d9ccff"/>
+              <stop offset="1" stop-color="#ff9cc8"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="124" fill="url(#tsky)"/>
+          <g fill="#fff">
+            <circle cx="22" cy="92" r="1.2"/><circle cx="88" cy="18" r="1"/><circle cx="110" cy="100" r="1.4" opacity=".7"/><circle cx="214" cy="14" r="1.2"/>
+            <circle cx="236" cy="104" r="1" opacity=".6"/><circle cx="300" cy="22" r="1.4"/><circle cx="16" cy="18" r=".9" opacity=".7"/><circle cx="196" cy="62" r=".9" opacity=".6"/>
+            <circle cx="128" cy="40" r=".8" opacity=".6"/><circle cx="74" cy="76" r="1" opacity=".8"/><circle cx="306" cy="110" r="1"/><circle cx="252" cy="38" r=".8" opacity=".7"/>
+          </g>
+          <path d="M52 22 A15 15 0 1 0 52 52 A11 15 0 1 1 52 22 Z" fill="#f4eeff"/>
+          <g transform="translate(270 78) rotate(-18)"><path d="M-42 0 A42 10 0 0 1 42 0" fill="none" stroke="#ffdcc8" stroke-width="3.5" opacity=".9"/></g>
+          <circle cx="270" cy="78" r="23" fill="url(#tpl)"/>
+          <g transform="translate(270 78) rotate(-18)"><path d="M-42 0 A42 10 0 0 0 42 0" fill="none" stroke="#ffdcc8" stroke-width="3.5"/></g>
+          <path d="M28 112 L104 84 L30 118 Z" fill="#ffb3d4" opacity=".5"/>
+          <g transform="translate(66 12) scale(.94)">
+            <ellipse cx="100" cy="20" rx="22" ry="6" fill="none" stroke="#f0c25a" stroke-width="3"/>
+            <g id="w" fill="url(#wing)">
+              <path d="M110 56 Q150 14 194 24 Q164 46 110 62 Z"/>
+              <path d="M110 61 Q152 46 188 58 Q156 72 110 67 Z" opacity=".85"/>
+              <path d="M110 67 Q146 76 178 92 Q142 92 110 72 Z" opacity=".7"/>
+            </g>
+            <use href="#w" transform="translate(200 0) scale(-1 1)"/>
+            <circle cx="100" cy="60" r="20" fill="#ff7ab6" opacity=".25"/>
+            <path d="M100 34 Q103 56 122 60 Q103 64 100 86 Q97 64 78 60 Q97 56 100 34 Z" fill="#ff5fa2"/>
+          </g>
+        </svg>
+        <p class="artist">Jennifer Lopez</p>
+        <h2>Space Angel</h2>
+        <p class="tour">Summer Tour 2027</p>
+        <dl>
+          <div><dt>Date</dt><dd>Wed, 7 July 2027</dd></div>
+          <div><dt>Venue</dt><dd>Arena Zagreb</dd></div>
+        </dl>
+      </div>
+      <div class="stub">
+        <span class="lbl">Guest</span>
+        <strong class="big">Dijana</strong>
+      </div>
+    </article>
+    <button class="pile" id="pile" aria-label="Pull out a piece of newspaper"></button>
+    </div>
+    <div class="foot">
+      <p class="dig" id="dig" aria-live="polite">Tap to dig through the paper</p>
+      <div class="after">
+        <p class="msg">Enjoy the show on 7 July</p>
+        <button class="again" id="again">Close the box</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage'),box=$('box'),shaker=$('shaker'),mouth=$('mouth'),burst=$('burst'),hint=$('hint'),inside=$('inside'),again=$('again'),sky=$('sky'),pile=$('pile'),digTip=$('dig');
+const NEED=8;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lines=['Tap the box to open it','Again!','Harder','Something moved in there','Keep going','It’s rattling','Almost there','One more big shake'];
+const cols=['#ff7ab6','#ffd3e7','#c9b8ff','#fbf8ff','#bff3ea','#fff2c4'];
+let taps=0,phase='closed',liftTimer=0;
+
+let skyW=0;
+const stars=()=>{
+  const w=innerWidth,h=Math.max(innerHeight,screen.height||0);
+  if(w===skyW)return;skyW=w;
+  sky.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  sky.setAttribute('preserveAspectRatio','xMidYMin slice');
+  sky.innerHTML=Array.from({length:Math.round(w*h/8000)},()=>{
+    const k=Math.random(),r=k<.85?.6+Math.random()*.6:1.4+Math.random();
+    const look=k>.7?`class="tw" style="animation-delay:-${(Math.random()*3).toFixed(2)}s"`:`opacity="${(.3+Math.random()*.5).toFixed(2)}"`;
+    return `<circle cx="${(Math.random()*w).toFixed(1)}" cy="${(Math.random()*h).toFixed(1)}" r="${r.toFixed(2)}" ${look}/>`;
+  }).join('');
+};
+
+const setTaps=n=>{
+  taps=n;
+  stage.style.setProperty('--lift',n*3);
+  stage.style.setProperty('--tilt',(n%2?1:-1)*n*.9);
+  stage.style.setProperty('--p',n/NEED);
+  hint.textContent=lines[Math.min(n,NEED-1)];
+};
+
+// Each tap shakes harder than the last: wider swing, higher hop, a little longer.
+const shake=n=>{
+  if(calm)return;
+  const a=2+n*2.4,h=n*2.5;
+  shaker.animate([
+    {transform:'translateY(0) rotate(0) scale(1,1)'},
+    {transform:`translateY(${-h}px) rotate(${-a}deg) scale(1.02,.97)`},
+    {transform:`translateY(${-h*.6}px) rotate(${a*.9}deg)`},
+    {transform:`translateY(${-h*.3}px) rotate(${-a*.65}deg)`},
+    {transform:`rotate(${a*.35}deg)`},
+    {transform:'translateY(0) rotate(0) scale(1,1)'}
+  ],{duration:280+n*30,easing:'ease-out'});
+};
+
+const pop=(count,dist,full)=>{
+  if(calm)return;
+  burst.innerHTML=Array.from({length:count},(_,i)=>{
+    const a=full?Math.random()*Math.PI*2:-Math.PI*(.05+Math.random()*.9),d=dist*(.5+Math.random()*.7);
+    return `<i style="--c:${cols[i%cols.length]};--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d*.85-(full?70:10)).toFixed(0)}px;--s:${(.5+Math.random()*(full?1.3:.7)).toFixed(2)};--r:${(Math.random()*360).toFixed(0)}deg"></i>`;
+  }).join('');
+  clearTimeout(pop.t);pop.t=setTimeout(()=>burst.innerHTML='',1400);
+};
+
+// After the lid flies off, taps are ignored for a moment. Without this pause,
+// fast tapping carries straight through into the peek and skips the open box.
+const WAIT=1800;
+let openAt=0,peekTimer=0;
+const open=instant=>{
+  phase='open';
+  setTaps(NEED);
+  stage.classList.add('open');
+  box.setAttribute('aria-label','Peek inside the box');
+  if(instant){openAt=-WAIT;hint.textContent='Peek inside';return}
+  openAt=performance.now();
+  hint.textContent='It’s open!';
+  shake(NEED+1);pop(36,240,true);
+  peekTimer=setTimeout(()=>{if(phase==='open')hint.textContent='Now peek inside'},WAIT);
+};
+
+// Packing paper, bottom sheet first. The last one sits on top and goes first.
+const news=[
+  ['','Classifieds','Wanted: one dance partner for 7 July. Must know every word.'],
+  ['','Arena crew test the lights','Neighbours report a pink glow on the horizon all week.'],
+  ['','Weather: clear skies, high chance of dancing','A warm evening is expected, with very loud singing after dark.'],
+  ['','Dijana confirmed for July concert night','Sources close to the box say a ticket may be involved.'],
+  ['','Glitter shortage feared','Shops report fans stocking up on sequins and silver boots.'],
+  ['','Mystery box reported','Witnesses say it rattles when shaken. Whoever finds it is urged to keep digging.'],
+  ['The Starlight Courier','Space Angel lands in Zagreb on 7 July','Arena Zagreb gets ready for a summer night of greatest hits and new songs.']
+];
+// left, top, width, height (% of the ticket's box) and tilt. Together they cover the whole ticket.
+const spots=[[4,10,58,34,-14],[40,8,58,34,11],[0,35,60,33,8],[40,35,60,33,-9],[6,60,56,33,-6],[38,60,58,33,13],[14,27,70,42,-4]];
+// Seeded so the crumpled edges look the same on every visit.
+let seed=11;
+const rnd=()=>((seed=seed*16807%2147483647)-1)/2147483646;
+const crumple=()=>{
+  const pts=[];
+  for(let i=0;i<16;i++){
+    const t=i/4,side=Math.floor(t),f=t-side,j=rnd()*8;
+    const [x,y]=[[f*100,j],[100-j,f*100],[100-f*100,100-j],[j,100-f*100]][side];
+    pts.push(`${x.toFixed(1)}% ${y.toFixed(1)}%`);
+  }
+  return `polygon(${pts.join(',')})`;
+};
+pile.innerHTML=news.map(([mast,head,body],i)=>{
+  const [x,y,w,h,r]=spots[i],s=i%2?1:-1;
+  return `<span class="paper" style="--x:${x}%;--y:${y}%;--pw:${w}%;--ph:${h}%;--r:${r}deg;--fx:${s*(150+rnd()*80)|0}%;--fy:${-(40+rnd()*90)|0}%;--fr:${s*(30+rnd()*40)|0}deg"><span class="sheet" style="--c:${crumple()};--a1:${100+rnd()*40|0}deg;--a2:${40+rnd()*50|0}deg;--a3:${150+rnd()*40|0}deg">${mast?`<em>${mast}</em>`:''}<b>${head}</b><span>${body}</span></span></span>`;
+}).join('');
+const papers=[...pile.querySelectorAll('.paper')];
+const digLines=['Tap to dig through the paper','Keep digging','More paper…','Who packed all this?','Almost there','Nearly…','Last piece'];
+let dug=0,peekAt=0;
+const setDug=n=>{
+  dug=n;
+  papers.forEach((p,i)=>p.classList.toggle('gone',i>=papers.length-n));
+  digTip.textContent=digLines[Math.min(n,papers.length-1)];
+};
+const lift=()=>{inside.classList.add('lifted');again.focus({preventScroll:true})};
+// Taps are ignored while the view is still zooming in, so a fast tapper can't clear the pile unseen.
+const dig=()=>{
+  if(phase!=='peek'||dug>=papers.length||performance.now()-peekAt<900)return;
+  setDug(dug+1);
+  if(dug>=papers.length){pile.disabled=true;liftTimer=setTimeout(lift,450)}
+};
+
+// The inside view grows out of the box opening, so it reads as leaning in to look.
+const peek=instant=>{
+  phase='peek';
+  const r=mouth.getBoundingClientRect();
+  inside.style.transformOrigin=`${r.left+r.width/2}px ${r.top+r.height/2}px`;
+  document.body.classList.add('peek');
+  inside.removeAttribute('aria-hidden');
+  peekAt=instant?-1e9:performance.now();
+  if(dug>=papers.length){pile.disabled=true;lift();return}
+  setTimeout(()=>pile.focus({preventScroll:true}),instant?0:800);
+};
+
+const reset=()=>{
+  clearTimeout(liftTimer);clearTimeout(peekTimer);
+  inside.classList.remove('lifted');
+  document.body.classList.remove('peek');
+  inside.setAttribute('aria-hidden','true');
+  stage.classList.remove('open');
+  burst.innerHTML='';
+  phase='closed';
+  setTaps(0);
+  setDug(0);
+  pile.disabled=false;
+  box.setAttribute('aria-label','Open your gift');
+  box.focus({preventScroll:true});
+};
+
+box.addEventListener('click',()=>{
+  if(phase==='closed'){
+    const n=taps+1;
+    if(n>=NEED){open(false);return}
+    setTaps(n);shake(n);
+    if(n>2)pop(n*2,60+n*14,false);
+  }else if(phase==='open'&&performance.now()-openAt>=WAIT)peek(false);
+});
+again.addEventListener('click',reset);
+inside.addEventListener('click',e=>{if(!e.target.closest('.after'))dig()});
+addEventListener('resize',stars);
+stars();
+setTaps(0);
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({taps,phase,dug}));
+const start=d=>{
+  if(d?.phase==='peek'){open(true);setDug(Math.min(d.dug|0,papers.length));peek(true)}
+  else if(d?.phase==='open')open(true);
+  else if(d?.taps)setTaps(Math.min(d.taps,NEED-1));
+};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
